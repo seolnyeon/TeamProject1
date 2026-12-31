@@ -1,0 +1,15 @@
+# 부지표(평균 벌점): 낮을수록 좋음
+# 결함 이름까지 맞히면 0점, 틀리면 벌점표에서 찾기
+grade = {"K_Scatch": "중", "Z_Scratch": "중", "Bumps": "상", "Pastry": "상",
+         "Other_Faults": "상", "Stains": "하", "Dirtiness": "하"}
+
+# penalty[실제 등급][예측 등급]
+penalty = {"상": {"상": 1, "중": 3, "하": 5},
+           "중": {"상": 1, "중": 1, "하": 3},
+           "하": {"상": 2, "중": 1, "하": 1}}
+
+def mean_penalty(y, pred):
+    return sum(0 if a == p else penalty[grade[a]][grade[p]] for a, p in zip(y, pred)) / len(y)
+
+# 사용법: y_true는 실제 결함, y_pred는 모델이 예측한 결함
+print("평균 벌점:", round(mean_penalty(y_true, y_pred), 3))
